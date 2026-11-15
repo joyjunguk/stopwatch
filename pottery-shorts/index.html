@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>내 취미, 도자기</title>
+  <meta name="description" content="도자기 하나를 만드는 게 왜 고되고, 그래도 왜 뿌듯한지 담은 쇼츠" />
+  <meta property="og:title" content="내 취미, 도자기 — 쇼츠" />
+  <meta property="og:image" content="poster.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6efe3;
+      --paper-2: #efe5d4;
+      --ink: #382920;
+      --muted: #7d6a5c;
+      --accent: #aa4632;
+      --line: #dccdb6;
+      --card: #fbf7f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      background-image: radial-gradient(circle at 20% 10%, rgba(255,255,255,.55), transparent 45%),
+                        radial-gradient(circle at 85% 90%, rgba(170,70,50,.06), transparent 40%);
+      color: var(--ink);
+      font-family: "Gaegu", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      min-height: 100vh;
+      padding: 40px 16px 56px;
+    }
+    main {
+      max-width: 960px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: 48px; align-items: start;
+    }
+    header { grid-column: 1 / -1; text-align: center; }
+    .kicker { font-family: "Nanum Pen Script", cursive; font-size: 26px; color: var(--muted); }
+    h1 {
+      font-family: "Nanum Pen Script", cursive; font-weight: 400;
+      font-size: clamp(54px, 11vw, 88px); line-height: 1; letter-spacing: -0.01em;
+    }
+    h1 span {
+      color: var(--accent);
+      background: linear-gradient(transparent 72%, rgba(170,70,50,.18) 72%);
+    }
+    .lede { margin-top: 10px; font-size: 21px; color: var(--muted); }
+
+    .player { position: relative; }
+    .frame {
+      background: #1d1714; border-radius: 28px; padding: 10px;
+      box-shadow: 0 18px 40px -18px rgba(56,41,32,.45);
+      transform: rotate(-1.2deg);
+    }
+    video {
+      display: block; width: 100%; aspect-ratio: 9 / 16;
+      border-radius: 20px; background: #000;
+    }
+    .tape {
+      position: absolute; top: -14px; left: 50%; width: 120px; height: 30px;
+      transform: translateX(-50%) rotate(3deg);
+      background: rgba(232, 214, 170, .85); box-shadow: 0 1px 2px rgba(0,0,0,.08);
+    }
+    .switch { margin-top: 22px; display: flex; gap: 8px; justify-content: center; }
+    .switch button {
+      font: 700 19px "Gaegu", sans-serif; color: var(--ink);
+      background: var(--card); border: 2px solid var(--ink); border-radius: 999px;
+      padding: 6px 18px; cursor: pointer;
+    }
+    .switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .switch button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .hint { margin-top: 10px; text-align: center; font-size: 17px; color: var(--muted); }
+
+    .script h2 { font-family: "Nanum Pen Script", cursive; font-weight: 400; font-size: 40px; }
+    .script .sub { color: var(--muted); font-size: 18px; margin-bottom: 14px; }
+    ol { list-style: none; border-top: 2px dashed var(--line); }
+    li { border-bottom: 2px dashed var(--line); }
+    li button {
+      width: 100%; display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: baseline;
+      text-align: left; background: none; border: 0; padding: 12px 6px; cursor: pointer;
+      font: 400 20px/1.35 "Gaegu", sans-serif; color: var(--ink); border-radius: 10px;
+    }
+    li button:hover { background: rgba(255,255,255,.55); }
+    li button:focus-visible { outline: 3px solid var(--accent); }
+    li .t { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    li .tag { display: inline-block; font-size: 15px; color: var(--accent); margin-right: 6px; }
+    li.on button { background: rgba(170,70,50,.09); }
+    li.on .t { color: var(--accent); }
+
+    footer { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 16px; }
+
+    @media (max-width: 760px) {
+      body { padding-top: 28px; }
+      main { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .player { max-width: 360px; margin: 0 auto; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">취미 소개 쇼츠</p>
+      <h1>내 취미, <span>도자기</span></h1>
+      <p class="lede">컵 하나 만드는 데 왜 한 달이나 걸리는지, 그래도 왜 또 물레 앞에 앉는지.</p>
+    </header>
+
+    <section class="player" aria-label="영상">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="frame">
+        <video id="v" src="pottery_shorts_24s.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="switch" role="group" aria-label="버전 선택">
+        <button type="button" data-v="short" aria-pressed="true">24초 버전</button>
+        <button type="button" data-v="long" aria-pressed="false">55초 버전</button>
+      </div>
+      <p class="hint">소리를 켜고 재생하세요 🔈</p>
+    </section>
+
+    <section class="script" aria-label="나레이션 대본">
+      <h2>나레이션</h2>
+      <p class="sub">문장을 누르면 그 장면으로 이동해요.</p>
+      <ol id="list"></ol>
+    </section>
+
+    <footer>손그림 애니메이션 + 직접 찍은 사진·영상 · 나레이션은 오프라인 TTS(Supertonic 3)</footer>
+  </main>
+
+  <script>
+    const VERSIONS = {
+      short: {
+        src: "pottery_shorts_24s.mp4",
+        scenes: [
+          [0.0, "질문", "도자기 컵 하나, 얼마나 걸릴까요?"],
+          [2.8, "중심 잡기", "중심 잡기부터 고비. 조금만 놓쳐도 털썩."],
+          [6.4, "굽 깎기", "말리고, 뒤집어서 굽 깎고."],
+          [9.0, "다듬기", "손이 몇십 번은 가요."],
+          [11.4, "가마", "초벌, 유약, 재벌. 가마만 두 번."],
+          [14.4, "기다림", "한 달을 기다렸는데, 쩍."],
+          [18.0, "완성", "그래도 완성한 순간, 이 뿌듯함!"],
+          [20.6, "마무리", "제 취미는, 도자기예요."],
+        ],
+      },
+      long: {
+        src: "pottery_shorts_55s.mp4",
+        scenes: [
+          [0.0, "질문", "도자기 컵 하나 만드는 데, 얼마나 걸릴 것 같아요?"],
+          [4.2, "흙", "시작은 이렇게, 투박한 흙 한 덩어리예요."],
+          [7.3, "중심 잡기", "물레 위에서 중심 잡기부터가 첫 번째 고비. 힘을 조금만 놓쳐도, 흙이 비틀비틀 무너져요."],
+          [14.4, "건조", "겨우 모양을 만들면, 꾸덕하게 마를 때까지 또 기다려야 하고요."],
+          [19.1, "굽 깎기", "다 마르면 뒤집어서 굽을 깎아요. 깎아낸 흙이 이만큼이에요."],
+          [24.1, "다듬기", "손잡이를 붙이고, 스펀지로 다듬고. 손이 몇십 번은 가요."],
+          [28.5, "가마", "그다음엔 초벌, 유약, 재벌. 가마에만 두 번 들어갔다 나와야 해요."],
+          [33.6, "유약", "원하는 색 하나 찾으려고, 유약 테스트도 몇 번씩 하고요."],
+          [37.8, "기다림", "그렇게 한 달을 기다렸는데, 가마를 열면 금이 가 있을 때도 있어요."],
+          [43.2, "완성", "그래도, 내 손으로 끝까지 완성한 걸 처음 손에 쥐는 순간."],
+          [47.6, "뿌듯함", "그 뿌듯함 때문에, 저는 또 물레 앞에 앉아요."],
+          [51.1, "마무리", "제 취미는, 도자기 만들기예요."],
+        ],
+      },
+    };
+
+    const video = document.getElementById("v");
+    const list = document.getElementById("list");
+    let current = "short";
+
+    const fmt = (s) => `0:${String(Math.floor(s)).padStart(2, "0")}`;
+
+    function renderList() {
+      list.innerHTML = "";
+      VERSIONS[current].scenes.forEach(([t, tag, line], i) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<button type="button"><span class="t">${fmt(t)}</span><span><span class="tag">${tag}</span>${line}</span></button>`;
+        li.querySelector("button").addEventListener("click", () => {
+          video.currentTime = t + 0.01;
+          video.play();
+        });
+        list.appendChild(li);
+      });
+      highlight();
+    }
+
+    function highlight() {
+      const scenes = VERSIONS[current].scenes;
+      let idx = 0;
+      scenes.forEach(([t], i) => { if (video.currentTime >= t) idx = i; });
+      [...list.children].forEach((li, i) => li.classList.toggle("on", i === idx));
+    }
+
+    document.querySelectorAll(".switch button").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (b.dataset.v === current) return;
+        current = b.dataset.v;
+        document.querySelectorAll(".switch button").forEach((x) =>
+          x.setAttribute("aria-pressed", String(x === b)));
+        video.src = VERSIONS[current].src;
+        video.load();
+        renderList();
+      });
+    });
+
+    video.addEventListener("timeupdate", highlight);
+    renderList();
+  </script>
+</body>
+</html>
