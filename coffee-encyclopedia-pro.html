@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>원두 한 잔 커피 백과</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: full-bleed animated hero, sticky nav with search, then alternating editorial sections (cup diagrams, roast scale, timeline, bento, cards) */
+:root{--ink:#16100c;--ink2:#2a1d15;--paper:#faf6f0;--card:#ffffff;--text:#2a1f18;--muted:#7a6857;--line:#e7ddd0;--accent:#c9772e;--accent2:#2e6b63;--tint:#f1e7d8;--onink:#f6ece0;--shadow:0 1px 2px rgba(40,25,10,.08),0 8px 24px rgba(40,25,10,.08);
+--display:'Bricolage Grotesque','Noto Sans KR',system-ui,sans-serif;--body:'Noto Sans KR',system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#15100c;--card:#211812;--text:#f1e6d8;--muted:#b8a490;--line:#3a2b20;--tint:#2a1f17;--accent:#e0954a;--accent2:#5fb3a8;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#15100c;--card:#211812;--text:#f1e6d8;--muted:#b8a490;--line:#3a2b20;--tint:#2a1f17;--accent:#e0954a;--accent2:#5fb3a8;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--text);font-family:var(--body);line-height:1.7;font-size:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.full{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#3a2417 0%,var(--ink) 65%);color:var(--onink);padding-block:clamp(40px,8vw,88px) clamp(56px,9vw,104px)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.eyebrow{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#e9b27a;font-weight:700}
+.hero h1{word-break:keep-all;font-size:clamp(2.2rem,5.6vw,4.2rem);font-weight:800;margin:14px 0 18px}
+.hero h1 em{font-style:normal;color:#e9a35c}
+.hero p{max-width:34em;color:#e4d3c1;font-size:1.05rem;margin:0 0 26px;word-break:keep-all}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-weight:700;border-radius:999px;padding:12px 22px;border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.btn.p{background:#e9a35c;color:#1c120b}.btn.g{border-color:#8a6a50;color:var(--onink);background:transparent}
+.btn:focus-visible,.nav a:focus-visible,#q:focus-visible,.pill:focus-visible{outline:3px solid #e9a35c;outline-offset:2px}
+.cupbox{display:grid;place-items:center}
+.cupbox svg{width:min(380px,80%);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.art{transform-origin:200px 190px;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.paused .art{animation-play-state:paused}
+.vctl{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:14px;z-index:2}
+.vctl button{background:rgba(0,0,0,.35);color:var(--onink);border:1px solid #6d5442;border-radius:999px;font:inherit;font-size:.8rem;padding:6px 14px;cursor:pointer;min-height:36px}
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+.nav .wrap{display:flex;gap:12px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.nav .links{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:500;font-size:.92rem;padding:8px 14px;border-radius:999px}
+.nav a.on{background:var(--ink);color:var(--onink)}
+:root[data-theme="dark"] .nav a.on{background:var(--accent);color:#1c120b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav a.on{background:var(--accent);color:#1c120b}}
+#q{flex:0 1 240px;min-width:0;width:100%;font:inherit;font-size:16px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+/* sections */
+section{padding-block:clamp(44px,7vw,80px);scroll-margin-top:70px}
+.sh{display:flex;flex-direction:column;gap:10px;margin-bottom:30px;max-width:44em}
+.sh .k{color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.16em}
+.sh h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800}
+.sh p{margin:0;color:var(--muted);word-break:keep-all}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:1.2rem;font-weight:800}
+.card p{margin:0;word-break:keep-all;font-size:.97rem}
+.tip{background:var(--tint);border-radius:10px;padding:9px 12px;font-size:.9rem;color:var(--text)}
+.tip b{color:var(--accent2)}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font-size:1.4rem}
+.cup{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 4px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.78rem;color:var(--muted);justify-content:center}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.alt{background:var(--tint)}
+.alt .card{background:var(--card)}
+/* roast scale */
+.roast{margin:0 0 28px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.rbar{height:22px;border-radius:999px;background:linear-gradient(90deg,#d8b27a,#b3753a,#7a4623,#3c1f10,#1b0e07)}
+.rl{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:8px;gap:8px}
+.rl span:nth-child(2){text-align:center}.rl span:last-child{text-align:right}
+/* timeline */
+.tl{position:relative;display:grid;gap:18px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .card{position:relative}
+.tl .card::before{content:"";position:absolute;left:-26px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper)}
+.alt .tl .card::before{box-shadow:0 0 0 4px var(--tint)}
+.tl .row{display:flex;gap:14px;align-items:flex-start}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.bento .card:nth-child(1){grid-column:span 4}.bento .card:nth-child(2){grid-column:span 2}
+.bento .card:nth-child(n+3){grid-column:span 2}
+.bento .card:nth-child(1){background:var(--ink);color:var(--onink);border-color:var(--ink2)}
+.bento .card:nth-child(1) .tip{background:#33241a;color:var(--onink)}
+.bento .card:nth-child(1) .ico{background:#33241a}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.cupbox{order:-1}.bento{grid-template-columns:1fr}.bento .card{grid-column:auto!important}}
+.tag{align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.06em;color:var(--accent2);border:1px solid var(--accent2);border-radius:999px;padding:2px 10px}
+.empty{display:none;text-align:center;padding:60px 0;color:var(--muted)}
+footer{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));padding:36px max(16px,env(safe-area-inset-right,0px)) 44px max(16px,env(safe-area-inset-left,0px));background:var(--ink);color:#cdb9a4;font-size:.88rem;text-align:center}
+@media (prefers-reduced-motion:reduce){.art{animation:none}}
+</style>
+
+<header class="hero full" id="top">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">COFFEE ENCYCLOPEDIA</div>
+      <h1>커피 한 잔에 담긴 <em>세계</em></h1>
+      <p>에스프레소부터 스페셜티까지. 메뉴 이름이 헷갈렸던 친구도, 원두가 궁금했던 친구도 중학생 눈높이로 쉽게 알려 드려요.</p>
+      <div class="cta"><a class="btn p" href="#styles">메뉴부터 보기</a><a class="btn g" href="#cafes">카페 가이드</a></div>
+    </div>
+    <div class="cupbox" aria-hidden="true">
+      <svg viewBox="0 0 440 380" role="img" aria-label="라떼 아트가 그려진 커피잔을 위에서 본 그림">
+        <defs>
+          <radialGradient id="cr" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#b9743a"/><stop offset=".7" stop-color="#7a4421"/><stop offset="1" stop-color="#4a2511"/></radialGradient>
+          <radialGradient id="sc" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#d9cdbd"/></radialGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cbbfae"/></linearGradient>
+        </defs>
+        <ellipse cx="200" cy="190" rx="178" ry="178" fill="url(#sc)"/>
+        <ellipse cx="200" cy="190" rx="178" ry="178" fill="none" stroke="#bfb2a0" stroke-width="2"/>
+        <circle cx="200" cy="190" r="124" fill="url(#rim)"/>
+        <circle cx="200" cy="190" r="108" fill="#e9ddcc"/>
+        <circle cx="200" cy="190" r="100" fill="url(#cr)"/>
+        <g class="art">
+          <g fill="#fff3e0">
+            <path d="M200 262c-52-30-76-62-60-92 10-19 40-22 60 2 20-24 50-21 60-2 16 30-8 62-60 92z"/>
+          </g>
+          <g fill="none" stroke="#7a4421" stroke-width="3.5" stroke-linecap="round">
+            <path d="M200 142v108"/><path d="M200 168c-18-4-30-12-34-22M200 168c18-4 30-12 34-22M200 198c-22-3-38-12-42-24M200 198c22-3 38-12 42-24M200 228c-20-3-32-10-36-20M200 228c20-3 32-10 36-20"/>
+          </g>
+        </g>
+        <path d="M376 160c42 0 42 62 0 62" fill="none" stroke="url(#rim)" stroke-width="14" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="vctl"><button id="pv" type="button" aria-pressed="false">⏸ 영상 멈추기</button></div>
+</header>
+
+<nav class="nav full" aria-label="섹션 이동"><div class="wrap">
+  <div class="links" id="links"></div>
+  <label for="q" style="position:absolute;left:-9999px">검색</label>
+  <input id="q" type="search" placeholder="검색: 라떼, 케냐, 디카페인…" autocomplete="off">
+</div></nav>
+
+<main id="main"></main>
+<div class="empty wrap" id="empty">찾는 내용이 없어요. 다른 단어로 검색해 보세요.</div>
+
+<footer class="full">
+  <div class="wrap">카페 정보와 트렌드는 바뀔 수 있어요. 방문하기 전에 영업시간과 메뉴를 꼭 확인해요.<br>내용은 AI가 정리한 일반 상식이라, 숙제나 발표에 쓸 때는 다시 한번 확인해 주세요.</div>
+</footer>
+
+<script>
+const DATA={"styles":{"intro":"안녕하세요! 커피 메뉴가 너무 많아서 헷갈렸죠? 제가 스타일별로 쉽게 알려드릴게요 ☕","items":[{"emoji":"☕","title":"에스프레소","body":"에스프레소는 고운 커피 가루에 뜨거운 물을 아주 세게 눌러 짧게 뽑은 진한 커피예요. 양은 작은 컵 한 잔 정도인데 맛이 진하고 쓴맛과 고소함이 확 느껴져요. 우유는 들어가지 않고, 다른 커피 메뉴의 '원액' 같은 역할을 해요. 주스로 치면 농축 원액이라고 생각하면 쉬워요.","tip":"처음엔 한 모금씩 천천히 맛보면 좋아요."},{"emoji":"💧","title":"아메리카노","body":"아메리카노는 에스프레소에 물을 듬뿍 넣어서 연하게 만든 커피예요. 우유가 없어서 깔끔하고 쓴맛이 또렷하게 느껴져요. 진한 원액에 물을 타서 마시기 편하게 만든 거라서, 진한 보리차를 물에 타 마시는 느낌과 비슷해요. 물 양에 따라 진하기가 달라져요.","tip":"얼음을 넣으면 아이스 아메리카노가 돼요."},{"emoji":"🥛","title":"카페라떼","body":"라떼는 에스프레소에 따뜻한 우유를 많이 넣어서 부드럽게 만든 커피예요. 우유 비율이 높아서 쓴맛이 약하고 고소하고 달달한 편이에요. 커피 맛이 부담스러운 친구도 마시기 쉬워요. 커피 우유의 어른 버전이라고 생각하면 이해가 빨라요.","tip":"우유가 많은 만큼 커피 맛이 연한 편이에요."},{"emoji":"☁️","title":"카푸치노","body":"카푸치노는 에스프레소에 우유와 몽글몽글한 우유 거품을 함께 올린 커피예요. 보통 에스프레소, 우유, 거품을 비슷한 비율로 맞춘다고 알려져 있어요. 그래서 라떼보다 거품이 많아서 입에 닿는 느낌이 구름처럼 폭신해요. 커피 맛도 라떼보다 조금 더 진하게 느껴져요.","tip":"가게마다 비율이 조금씩 다를 수 있어요."},{"emoji":"🎨","title":"플랫화이트","body":"플랫화이트는 에스프레소에 아주 부드럽고 얇은 우유 거품을 넣은 커피예요. 라떼보다 우유가 적은 편이라서 커피 맛이 더 진하고 또렷해요. 거품이 얇아서 마시면 매끈하고 진한 우유 맛이 나요. 라떼와 카푸치노 사이 어딘가에 있다고 보면 돼요.","tip":"원조 나라나 정확한 비율은 말하는 사람마다 조금 달라요."},{"emoji":"🍮","title":"마키아토","body":"마키아토는 에스프레소 위에 우유 거품을 아주 조금만 얹은 커피예요. 우유가 거의 없어서 맛은 에스프레소처럼 진하고, 거품 덕분에 쓴맛이 살짝 둥글어져요. 커피 위에 점 하나 찍어 놓은 모양이라고 보면 쉬워요. 참고로 카페에서 파는 달콤한 캐러멜 마키아토는 조금 다른 스타일이에요.","tip":"진한 커피를 좋아하는 사람에게 잘 맞아요."},{"emoji":"🍫","title":"카페모카","body":"모카는 에스프레소에 초콜릿 시럽과 우유를 섞은 달콤한 커피예요. 초콜릿 덕분에 쓴맛이 줄고 달콤해서 핫초코와 커피를 섞은 느낌이에요. 보통 위에 휘핑크림을 올리는 가게도 많아요. 커피가 아직 낯선 친구들이 도전하기 좋아요.","tip":"단맛이 강한 편이라 당이 걱정되면 시럽을 줄여 보세요."},{"emoji":"🧊","title":"콜드브루","body":"콜드브루는 찬물이나 실온의 물로 커피를 오랫동안 천천히 우려낸 커피예요. 보통 몇 시간에서 하루 가까이 걸린다고 알려져 있어요. 뜨거운 물을 쓰지 않아서 쓴맛이 덜하고 부드럽고 깔끔한 편이에요. 차를 찬물에 우리면 순해지는 것과 비슷한 원리예요.","tip":"우유를 섞어도 맛있어요."},{"emoji":"🍨","title":"아포가토","body":"아포가토는 바닐라 아이스크림 위에 뜨거운 에스프레소를 부어 먹는 디저트 커피예요. 차가운 아이스크림과 뜨겁고 진한 커피가 만나서 달콤쌉싸름한 맛이 나요. 마시기보다 숟가락으로 떠먹는 경우가 많아요. 아이스크림이 녹으면서 커피에 섞이는 모습도 재미있어요.","tip":"아이스크림이 녹기 전에 빨리 먹는 게 좋아요."}]},"history":{"intro":"안녕하세요! 커피가 어떻게 지금 우리 손에 들어왔는지 궁금하지 않나요? 옛날이야기부터 한국 카페까지 같이 여행해 봐요!","items":[{"emoji":"🐐","title":"칼디와 춤추는 염소 전설","body":"아주 옛날 에티오피아에 칼디라는 목동이 살았대요. 염소들이 빨간 열매를 먹고 밤에도 팔짝팔짝 뛰어다니는 걸 보고 커피를 발견했다고 전해져요. 하지만 이건 전설이라서 진짜 있었던 일인지는 확실하지 않아요.","tip":"전설은 '재미있는 옛날이야기'로 즐기면 딱 좋아요!"},{"emoji":"🕌","title":"예멘에서 음료로 자리 잡다","body":"커피는 에티오피아에서 바다 건너 예멘으로 퍼졌다고 알려져 있어요. 예멘의 수도자들이 밤에 기도하거나 공부할 때 졸음을 쫓으려고 마셨다는 이야기가 있어요. 항구 도시 '모카'는 커피를 실어 나르던 곳이라 지금도 '모카'라는 이름이 남아 있어요.","tip":"카페 메뉴의 '모카'가 항구 이름에서 왔다는 설이 있어요."},{"emoji":"🏰","title":"오스만 제국의 커피 하우스","body":"커피는 오스만 제국(지금의 튀르키예 쪽)으로 건너가 큰 인기를 얻었어요. 사람들이 모여 이야기하고 체스도 두는 커피 하우스가 생겼대요. 지금의 동네 카페처럼 친구들이 수다 떠는 아지트였던 셈이에요.","tip":"튀르키예식 커피는 가루째 끓여서 지금도 마셔요."},{"emoji":"🇪🇺","title":"유럽으로 건너간 커피와 카페 문화","body":"커피는 17세기쯤 유럽에 퍼졌고, 도시마다 카페가 생겨났어요. 처음엔 낯설어하는 사람도 있었지만 점점 사랑받았다고 해요. 카페는 사람들이 토론하고 생각을 나누는 '아이디어 놀이터'가 되었어요.","tip":"이탈리아 에스프레소, 빈 카페 문화가 유명해요."},{"emoji":"👑","title":"한국 커피의 시작, 고종과 다방","body":"한국에는 19세기 말쯤 들어왔다고 알려져 있고, 고종 황제가 커피를 마셨다는 이야기로 유명해요. 다만 정확한 첫 시기나 자세한 내용은 자료마다 조금씩 달라서 단정하긴 어려워요. 이후 '다방'이 생겨 사람들이 만나고 쉬는 공간이 되었어요.","tip":"다방은 옛날 사람들의 '만남의 광장'이었어요."},{"emoji":"🥤","title":"믹스커피와 스페셜티 시대","body":"1970년대쯤 커피, 설탕, 크림가루를 한 봉지에 담은 믹스커피가 나와서 누구나 쉽게 마시게 됐어요. 그 뒤로 프랜차이즈 카페가 늘었고, 요즘은 원두의 산지와 맛을 따지는 스페셜티 커피도 인기예요. 라면에서 셰프 요리로 입맛이 넓어진 것과 비슷해요.","tip":"스페셜티는 '맛과 품질이 뛰어난 커피'를 말해요."},{"emoji":"🔥","title":"로스팅 도구의 발전","body":"예전엔 팬이나 돌판에 생두를 올려 직접 볶았다고 해요. 시간이 지나면서 원두를 빙글빙글 돌리며 골고루 볶는 드럼 로스터 같은 기계가 생겼어요. 지금은 온도를 정밀하게 조절해서 맛을 더 똑같이 만들 수 있어요.","tip":"로스팅은 쿠키 굽기처럼 시간과 온도가 맛을 좌우해요."},{"emoji":"☕","title":"추출 도구는 어떻게 변했을까","body":"처음엔 가루를 물에 끓여 마시다가, 종이나 천으로 걸러 마시는 핸드드립이 생겼어요. 이탈리아에서는 높은 압력으로 빠르게 뽑는 에스프레소 머신이 나와 라떼 같은 메뉴가 가능해졌어요. 차가운 물로 오래 우리는 콜드브루도 있어요.","tip":"같은 원두도 도구에 따라 맛이 달라져요!"}]},"trends":{"intro":"요즘 커피 시장은 어떤 바람이 불고 있을까요? 같이 살펴봐요!","items":[{"emoji":"🌟","title":"스페셜티 커피","body":"스페셜티 커피는 원두의 품질이 아주 높고 맛과 향이 뚜렷한 커피를 말해요. 학교 시험으로 치면 높은 점수를 받은 우등생 원두라고 할 수 있어요. 어디서, 어떻게 키웠는지까지 꼼꼼히 따지는 게 특징이에요.","tip":"카페 메뉴판에서 원두 이름과 맛 설명을 읽어보면 재미있어요."},{"emoji":"🧊","title":"콜드브루와 나이트로","body":"콜드브루는 뜨거운 물 대신 차가운 물로 오랫동안 천천히 우려낸 커피예요. 차가운 물에 티백을 푹 담가 두는 것과 비슷해요. 나이트로 커피는 여기에 질소 가스를 넣어서 맥주처럼 부드러운 거품이 생기는 커피예요.","tip":"보통 쓴맛이 덜하고 부드럽다고 느끼는 사람이 많아요."},{"emoji":"🌙","title":"디카페인 커피","body":"디카페인은 커피에서 카페인을 대부분 줄인 커피예요. 커피 맛은 좋아하지만 밤에 잠이 안 올까 봐 걱정되는 사람들이 많이 찾아요. 카페인이 완전히 0은 아니고 조금 남아 있을 수 있다고 알려져 있어요.","tip":"저녁에 커피 향을 즐기고 싶을 때 좋은 선택이에요."},{"emoji":"🍬","title":"제로 슈거와 오트밀크","body":"설탕을 줄이거나 뺀 제로 슈거 음료가 인기를 끌고 있어요. 또 우유 대신 귀리로 만든 오트밀크를 넣은 라테도 많이 볼 수 있어요. 우유가 몸에 잘 안 맞는 사람이나 식물성 음료를 좋아하는 사람들이 즐겨 마시는 편이에요.","tip":"오트밀크는 고소하고 살짝 구수한 맛이 나요."},{"emoji":"🗺️","title":"싱글오리진","body":"싱글오리진은 한 나라, 한 지역, 때로는 한 농장에서 온 원두만 쓰는 커피예요. 여러 원두를 섞는 블렌드가 합창이라면, 싱글오리진은 한 사람의 솔로 무대 같아요. 그 지역만의 개성 있는 맛을 느낄 수 있어요.","tip":"에티오피아, 콜롬비아처럼 나라별 맛 차이를 비교해 보세요."},{"emoji":"🏠","title":"홈카페와 드립백","body":"집에서 직접 커피를 내려 마시는 홈카페를 즐기는 사람이 늘었어요. 드립백은 컵 위에 걸기만 하면 되는 작은 필터 커피라서 처음 시작하기에 쉬워요. 라면 끓이듯 간단한데도 카페 느낌이 나서 인기가 많아요.","tip":"뜨거운 물을 천천히 나눠 부으면 더 맛있게 내릴 수 있어요."},{"emoji":"🌱","title":"지속가능성과 공정무역","body":"커피를 키우는 농부와 환경을 함께 생각하는 흐름도 커지고 있어요. 공정무역은 농부가 일한 만큼 제값을 받도록 돕는 약속 같은 거예요. 기후 변화가 커피 농사에 영향을 줄 수 있다는 이야기도 있어서 더 관심이 모이고 있어요.","tip":"커피 포장지의 인증 마크를 찾아보는 것도 좋은 습관이에요."}]},"beans":{"intro":"안녕하세요! 오늘은 커피의 주인공, 원두 이야기를 들려드릴게요. 원두도 사람처럼 종류마다 성격이 달라요!","items":[{"emoji":"🌿","title":"아라비카: 커피계의 우등생","body":"전 세계 커피의 절반이 훨씬 넘는 양이 아라비카예요. 향이 좋고 산미(상큼한 신맛)와 단맛이 어우러져서 '부드러운 우등생' 같은 느낌이에요. 대신 병충해와 날씨 변화에 약해서 키우기가 까다로운 편이에요.","tip":"핸드드립이나 에어로프레스로 내리면 섬세한 향을 잘 느낄 수 있어요."},{"emoji":"💪","title":"로부스타: 쓴맛 짱 근육형","body":"로부스타는 튼튼하고 병에도 강해서 '근육형 친구' 같아요. 맛은 쓰고 구수하며 보통 카페인이 아라비카보다 많다고 알려져 있어요. 인스턴트커피나 에스프레소 블렌드에 자주 쓰여요.","tip":"에스프레소나 모카포트로 진하게 내리면 잘 어울려요."},{"emoji":"🌳","title":"리베리카: 희귀한 이색 멤버","body":"리베리카는 서아프리카 쪽에서 시작됐다고 알려진 품종으로, 생산량이 아주 적어서 쉽게 만나기 어려워요. 열매와 나무가 크고, 독특하고 묵직한 향이 난다고들 해요. 호불호가 갈리는 개성파예요.","tip":"구하기 어려우니 만나면 우선 가볍게 핸드드립으로 맛을 확인해 보세요."},{"emoji":"🌸","title":"에티오피아와 케냐: 과일처럼 상큼해요","body":"에티오피아는 커피의 고향으로 전해지는 나라예요. 꽃향기나 베리 같은 과일 느낌이 나는 원두가 많아요. 케냐는 선명하고 새콤한 맛으로 유명한데, 맛은 농장과 가공 방식에 따라 달라질 수 있어요.","tip":"핸드드립(브루잉)으로 내리면 상큼한 향이 더 잘 살아나요."},{"emoji":"🍫","title":"콜롬비아와 브라질: 든든한 균형파","body":"콜롬비아는 단맛과 산미가 고르게 어우러진 부드러운 맛으로 많이 알려져 있어요. 브라질은 세계에서 커피를 가장 많이 생산하는 나라로 꼽히고, 고소하고 초콜릿 같은 맛이 나는 경우가 많아요. 둘 다 처음 마시는 사람도 편하게 즐길 수 있어요.","tip":"에스프레소, 라테, 프렌치프레스 등 어떤 방법에도 무난하게 잘 맞아요."},{"emoji":"🏔️","title":"과테말라와 인도네시아: 묵직한 개성파","body":"과테말라는 화산 지대에서 자란 원두가 많은데, 초콜릿 같은 단맛과 은은한 산미가 느껴진다고 해요. 인도네시아(수마트라 등)는 흙내음이나 허브 같은 묵직한 맛으로 유명해요. 지역과 농장마다 차이가 있어서 꼭 정해진 맛은 아니에요.","tip":"프렌치프레스로 내리면 묵직한 바디감을 즐길 수 있어요."},{"emoji":"🌤️","title":"라이트 로스팅: 상큼한 새콤이","body":"라이트 로스팅은 살짝만 볶아서 원두 본래의 향과 산미가 잘 남아 있어요. 과일이나 꽃 같은 느낌이 나고, 색은 밝은 갈색이에요. 쓴맛은 적은 편이라 '상큼한 레몬 사탕' 같다고 생각하면 쉬워요.","tip":"핸드드립이나 콜드브루 대신 뜨거운 물로 천천히 내리는 브루잉이 잘 어울려요."},{"emoji":"🔥","title":"미디엄과 다크 로스팅: 단맛에서 진한 쓴맛까지","body":"미디엄 로스팅은 산미와 쓴맛, 단맛의 균형이 좋아서 가장 무난한 '반장 같은 맛'이에요. 다크 로스팅은 오래 볶아서 쓴맛과 고소한 탄 맛이 강하고 산미는 줄어들어요. 볶을수록 맛이 진해지는 건 숯불에 오래 구운 고기가 더 진해지는 것과 비슷해요.","tip":"미디엄은 드립과 라테에, 다크는 에스프레소나 우유 음료에 잘 어울려요."}]},"cafes":{"intro":"안녕하세요! 오늘은 맛있는 카페 여행을 떠나 볼 거예요. 다만 가게 정보는 자주 바뀌니까, 갈 때는 꼭 영업시간과 위치를 먼저 확인해 주세요!","items":[{"emoji":"🌊","title":"강릉 커피거리","body":"강릉 안목해변 쪽은 바다를 보면서 커피를 마실 수 있는 카페가 많이 모여 있어서 '커피거리'로 유명해요. 강릉은 커피 축제가 열리기도 하고, 직접 원두를 볶는 로스터리 카페도 여러 곳 있다고 알려져 있어요. 바닷바람 맞으며 마시는 한 잔은 특별한 기분이 들 거예요.","tip":"바다 근처는 주말에 사람이 많을 수 있으니 시간 여유를 두고 가요."},{"emoji":"🏭","title":"서울 성수동","body":"성수동은 옛날 공장이나 창고 건물을 멋지게 바꾼 카페가 많은 동네예요. 헌 옷을 새롭게 리폼해서 입는 것처럼, 오래된 건물이 새로운 모습이 된 거죠. 인테리어 구경하는 재미가 커서 사진 찍기 좋아하는 친구들이 많이 찾아요.","tip":"인기 있는 곳은 줄이 길 수 있어요. 방문 전에 확인해 봐요."},{"emoji":"🌳","title":"서울 연남동","body":"연남동은 골목골목 작고 개성 있는 카페가 모여 있어서 산책하듯 돌아다니기 좋아요. 가게마다 분위기가 달라서 마치 여러 가지 맛 아이스크림을 고르는 느낌이에요. 디저트와 함께 즐기는 카페도 많은 편이에요."},{"emoji":"🍊","title":"제주 카페","body":"제주는 바다나 귤밭 풍경을 볼 수 있는 카페가 많아서 여행 코스로 인기가 많아요. 제주 특산물인 귤이나 한라봉, 말차 등을 활용한 음료를 파는 곳도 있다고 해요. 가게마다 메뉴가 다르니 미리 알아보고 가면 좋아요."},{"emoji":"🇮🇹","title":"이탈리아 에스프레소 문화","body":"이탈리아는 에스프레소의 고향 같은 나라예요. 사람들이 카페 바에 서서 작은 잔의 진한 커피를 후루룩 마시고 가는 모습이 흔하다고 해요. 우리가 편의점에서 음료를 빠르게 사 마시는 것과 비슷한 느낌이에요. 보통 아침에 카푸치노를 마시는 문화가 있다고 알려져 있어요."},{"emoji":"🎻","title":"오스트리아 빈의 카페하우스","body":"빈의 카페하우스는 커피 한 잔 시켜 놓고 오래 앉아 책을 읽거나 이야기를 나누는 문화로 유명해요. 마치 도서관 같은 거실에서 느긋하게 쉬는 느낌이죠. 이 문화는 유네스코 무형문화유산 목록에도 올라 있다고 알려져 있어요."},{"emoji":"🦘","title":"호주 멜버른 카페 문화","body":"멜버른은 골목마다 개성 있는 카페가 있고 커피에 진심인 도시로 자주 소개돼요. '플랫 화이트'라는 부드러운 우유 커피가 호주나 뉴질랜드에서 인기라고 알려져 있어요. 바리스타들이 우유 거품을 정교하게 만드는 걸 자랑스러워하는 분위기예요."},{"emoji":"🥛","title":"청소년을 위한 음료 팁","body":"커피의 카페인이 부담스럽다면 디카페인 음료나 우유 음료를 골라 봐요. 따뜻한 우유에 시럽을 조금 넣은 음료나 우유 거품이 올라간 베이비치노, 말차나 과일 음료도 좋은 선택이에요. 카페인은 잠을 방해할 수 있어서 특히 저녁에는 피하는 게 좋아요. 몸에 맞는 양은 사람마다 다르니 궁금하면 보호자나 전문가와 이야기해 봐요.","tip":"단 음료는 당이 많을 수 있어요. 시럽을 줄여 달라고 말해 보세요."}]}};
+const SEC=[["styles","커피 스타일","STYLES","메뉴판이 외계어 같았다면 여기서 해결해요. 컵 속 단면으로 한눈에 비교해요.",false],["history","역사와 배경","HISTORY","염소 이야기부터 한국의 다방까지, 커피가 우리에게 온 길이에요.",true],["trends","요즘 트렌드","TRENDS","지금 카페에서 많이 보이는 키워드를 모았어요.",false],["beans","원두 종류","BEANS","품종, 산지, 로스팅. 이 세 가지만 알면 맛이 보여요.",true],["cafes","맛있는 카페","CAFES","동네와 나라마다 다른 카페 문화를 구경해 봐요.",false]];
+const $=s=>document.querySelector(s);
+/* cup cross-sections: [color, share] stacked from the bottom */
+const C={co:"#3b2012",wa:"#c79a6a",mi:"#f3e6d2",fo:"#fffaf0",ch:"#5a2d1a",ic:"#bfe3ee",cr:"#fff1d6",ic2:"#f6f0e6"};
+const CUPS={"에스프레소":[[C.co,.9],[C.cr,.1]],"아메리카노":[[C.co,.3],[C.wa,.7]],"카페라떼":[[C.co,.2],[C.mi,.66],[C.fo,.14]],"카푸치노":[[C.co,.33],[C.mi,.33],[C.fo,.34]],"플랫화이트":[[C.co,.3],[C.mi,.64],[C.fo,.06]],"마키아토":[[C.co,.82],[C.fo,.18]],"카페모카":[[C.ch,.26],[C.co,.2],[C.mi,.42],[C.fo,.12]],"콜드브루":[[C.co,.9],[C.ic,.1]],"아포가토":[[C.co,.78],[C.ic2,.22]]};
+const LEG={[C.co]:"에스프레소",[C.wa]:"물",[C.mi]:"우유",[C.fo]:"거품",[C.ch]:"초콜릿",[C.cr]:"크레마",[C.ic]:"얼음",[C.ic2]:"아이스크림"};
+function cup(name){const L=CUPS[name];if(!L)return"";let y=84,out="";const H=60;
+ const id="cl"+name.length+name.charCodeAt(0);
+ let acc=0,rects="";L.forEach(([c,s])=>{const h=H*s;rects+=`<rect x="10" y="${84-acc-h}" width="80" height="${h+.6}" fill="${c}"/>`;acc+=h});
+ const cold=name==="콜드브루",aff=name==="아포가토";
+ const extra=(cold?'<rect x="30" y="26" width="16" height="16" rx="3" fill="#e8f6fb" opacity=".85" transform="rotate(-8 38 34)"/><rect x="52" y="30" width="16" height="16" rx="3" fill="#e8f6fb" opacity=".8" transform="rotate(10 60 38)"/>':"")+(aff?'<circle cx="50" cy="28" r="15" fill="#fff6e4"/>':"");
+ const items=[...new Set(L.map(l=>l[0]))].map(c=>`<span><i style="background:${c};border:1px solid #0002"></i>${LEG[c]}</span>`).join("");
+ return `<svg class="cup" viewBox="0 0 100 100" role="img" aria-label="${name} 구성 단면"><defs><clipPath id="${id}"><path d="M10 24h80l-8 52a8 8 0 0 1-8 7H26a8 8 0 0 1-8-7z"/></clipPath></defs><path d="M10 24h80l-8 52a8 8 0 0 1-8 7H26a8 8 0 0 1-8-7z" fill="#fffdf9" stroke="#a89886" stroke-width="2"/><g clip-path="url(#${id})">${rects}</g>${extra}<path d="M10 24h80l-8 52a8 8 0 0 1-8 7H26a8 8 0 0 1-8-7z" fill="none" stroke="#a89886" stroke-width="2"/><ellipse cx="50" cy="90" rx="34" ry="3" fill="#0002"/></svg><div class="lg">${items}</div>`}
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function card(k,it){const tip=it.tip?`<div class="tip"><b>TIP</b> ${esc(it.tip)}</div>`:"";
+ const head=k==="styles"?cup(it.title):"";
+ const ic=k==="styles"?"":`<div class="ico" aria-hidden="true">${esc(it.emoji||"")}</div>`;
+ const tag=k==="cafes"?`<span class="tag">${/이탈리아|빈|멜버른|오스트리아|호주/.test(it.title)?"WORLD":/청소년/.test(it.title)?"FOR TEENS":"KOREA"}</span>`:"";
+ const t=`<h3>${esc(it.title)}</h3>`;
+ if(k==="history")return `<article class="card" data-s="${esc(it.title+it.body)}"><div class="row"><div class="ico" aria-hidden="true">${esc(it.emoji||"")}</div><div>${t}</div></div><p>${esc(it.body)}</p>${tip}</article>`;
+ return `<article class="card" data-s="${esc(it.title+it.body)}">${head}${ic}${tag}${t}<p>${esc(it.body)}</p>${tip}</article>`}
+function sec(k,name,kk,sub,alt){const d=DATA[k];const cls=k==="history"?"tl":k==="trends"?"bento":"grid";
+ const roast=k==="beans"?`<div class="roast" role="img" aria-label="로스팅 단계 막대: 라이트에서 다크로"><div class="rbar"></div><div class="rl"><span>라이트<br>새콤·과일향</span><span>미디엄<br>단맛·균형</span><span>다크<br>진한 쓴맛·스모키</span></div></div>`:"";
+ return `<section id="${k}" class="${alt?"alt full":""}"><div class="${alt?"":"full"}" style="${alt?"":"padding-top:0;padding-bottom:0"}"><div class="wrap"><div class="sh"><span class="k">${kk}</span><h2>${name}</h2><p>${esc(d.intro.replace(/^안녕하세요[^!]*!\s*/,"")||sub)} </p></div>${roast}<div class="${cls}">${d.items.map(i=>card(k,i)).join("")}</div></div></div></section>`}
+$("#main").innerHTML=SEC.map(s=>sec(...s.slice(0,1),s[1],s[2],s[3],s[4])).join("");
+$("#links").innerHTML=SEC.map(s=>`<a href="#${s[0]}" data-k="${s[0]}">${s[1]}</a>`).join("");
+/* search */
+$("#q").addEventListener("input",e=>{const v=e.target.value.trim().toLowerCase();let any=0;
+ document.querySelectorAll("section").forEach(sc=>{let n=0;sc.querySelectorAll(".card").forEach(c=>{const m=!v||c.dataset.s.toLowerCase().includes(v);c.style.display=m?"":"none";if(m)n++});sc.style.display=n?"":"none";any+=n});
+ $("#empty").style.display=any?"none":"block"});
+/* scrollspy */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===e.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+/* hero "video": steam, drifting beans, light sweeps */
+const cv=$("#fx"),cx=cv.getContext("2d");let W=0,Hh=0,P=[],B=[],paused=false,raf=0;
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;Hh=r.height;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0)}
+function seed(){P=[];for(let i=0;i<46;i++)P.push({x:Math.random()*W,y:Hh*Math.random(),r:30+Math.random()*60,v:.25+Math.random()*.5,a:.02+Math.random()*.05,p:Math.random()*6});
+ B=[];for(let i=0;i<14;i++)B.push({x:Math.random()*W,y:Math.random()*Hh,s:10+Math.random()*16,v:.15+Math.random()*.35,a:Math.random()*6,w:(Math.random()-.5)*.01})}
+function bean(b){cx.save();cx.translate(b.x,b.y);cx.rotate(b.a);cx.fillStyle="rgba(120,70,35,.55)";cx.beginPath();cx.ellipse(0,0,b.s,b.s*.68,0,0,6.3);cx.fill();cx.strokeStyle="rgba(20,10,5,.7)";cx.lineWidth=2;cx.beginPath();cx.moveTo(-b.s*.9,0);cx.bezierCurveTo(-b.s*.3,-b.s*.3,b.s*.3,b.s*.3,b.s*.9,0);cx.stroke();cx.restore()}
+let t=0;function frame(){if(!paused){t+=.016;cx.clearRect(0,0,W,Hh);
+ B.forEach(b=>{b.y-=b.v;b.a+=b.w;b.x+=Math.sin(t+b.s)*.2;if(b.y<-30){b.y=Hh+30;b.x=Math.random()*W}bean(b)});
+ P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(t+p.p)*.35;if(p.y<-p.r){p.y=Hh+p.r;p.x=Math.random()*W}const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,`rgba(255,235,210,${p.a})`);g.addColorStop(1,"rgba(255,235,210,0)");cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()})}
+ raf=requestAnimationFrame(frame)}
+size();seed();if(!rm)frame();else{P.concat().forEach(()=>{});}
+addEventListener("resize",()=>{size();seed()});
+$("#pv").addEventListener("click",e=>{paused=!paused;document.querySelector(".hero").classList.toggle("paused",paused);e.target.textContent=paused?"▶ 영상 재생":"⏸ 영상 멈추기";e.target.setAttribute("aria-pressed",paused)});
+</script>
+
+</body></html>
