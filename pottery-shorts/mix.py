@@ -133,10 +133,11 @@ S = {s["type"]: s for s in tl}
 for s in tl[1:]:
     add(sfx, whoosh(), s["start"] - 0.15, 0.25)
 for typ, a, b in [("Hook", 0.2, 1.8), ("Centering", 0.1, 1.2), ("Kiln", 0.0, 1.0), ("Crack", 0.0, 1.2),
-                  ("Outro", 0.0, 1.4), ("ClayPhoto", 0.9, 1.6)]:
-    add(sfx, scribble(b - a), S[typ]["start"] + a, 0.10)
-pops = [("Hook", 1.5), ("Hook", 1.8), ("Hook", 2.1), ("Proud", 0.3), ("Trimming", 2.3 + 0.7),
-        ("Centering", 1.0), ("Glaze", 0.4), ("Glaze", 0.95), ("Glaze", 1.5)]
+                  ("Outro", 0.0, 1.4)]:
+    if typ in S:
+        add(sfx, scribble(b - a), S[typ]["start"] + a, 0.10)
+pops = [("Hook", 1.5), ("Hook", 1.8), ("Hook", 2.1), ("Proud", 0.3), ("Trimming", 1.4 + 0.7),
+        ("Centering", 1.0)]
 for typ, tt0 in pops:
     add(sfx, pop(), S[typ]["start"] + tt0, 0.22)
 add(sfx, crack_sfx(), tc, 0.7)

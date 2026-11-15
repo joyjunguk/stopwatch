@@ -623,7 +623,7 @@ class Trimming(Scene):
         super().__init__(*a, **k)
         self.v = Video("trimming.mov", 0.2)
         self.ph = Photo("trim_shavings.jpg", 1.0, 1.06, (0.5, 0.45), (0.5, 0.42))
-        self.split = 2.3
+        self.split = 1.4
 
     def draw(self, t, f):
         if t < self.split:
@@ -771,14 +771,14 @@ class Glaze(Scene):
 class Crack(Scene):
     def draw(self, t, f):
         D = self.dur
-        tc = self.vo_at + self.vo_len * 0.62
+        tc = self.vo_at + self.vo_len * 0.8
         can = Canvas(paper(f), f)
         dx = dy = 0
         if tc < t < tc + 0.35:
             r = rng("sh", f)
             dx, dy = r.normal(0, 14, 2)
         # calendar flipping to day 30
-        day = int(1 + 29 * ease(prog(t, 0.1, 1.4)))
+        day = int(1 + 29 * ease(prog(t, 0.05, 0.8)))
         with can.vec() as c:
             c.translate(dx, dy)
             can.shape(c, np.array([[150, 230], [430, 230], [430, 510], [150, 510]]), (0.99, 0.98, 0.95), ("cal",))
@@ -786,7 +786,7 @@ class Crack(Scene):
             for x in (210, 370):
                 can.stroke(c, [(x, 205), (x, 255)], 9, INK, key=("ring", x), sketch=False)
             # door opening
-            op = ease(prog(t, 1.2, 1.9))
+            op = ease(prog(t, 0.6, 1.2))
             if op < 1:
                 dw = 560 * (1 - op)
                 can.shape(c, np.array([[260, 620], [260 + dw, 640], [260 + dw, 1300], [260, 1320]]), (0.6, 0.62, 0.66), ("door",))
@@ -810,7 +810,7 @@ class Crack(Scene):
                     ph = ((t - tc) * 1.3) % 1
                     can.shape(c, sweat(520 + sx * 55, 1010 + ph * 90, 20), BLUE, ("tear", sx), w=4)
         can.text("D+%d" % day, 290, 410, size=110, key=1, col=(56, 41, 31))
-        if 1.9 < t < tc:
+        if 1.2 < t < tc:
             can.text("두근두근", 540, 680, size=110, key=2, scale=1 + 0.06 * math.sin(t * 14), col=(170, 70, 50))
         if t > tc:
             can.text("쩍!", 820, 700, size=220, key=3, col=(200, 60, 50), scale=ease_out_back(prog(t, tc, tc + 0.25)), rot=-10)
@@ -887,27 +887,22 @@ class Outro(Scene):
 # ----------------------------------------------------------------------------- timeline
 def build(vo):
     d = vo["durations"]
-    pad = 0.55
+    pad = 0.3
     defs = [
-        (Hook, "hook", 0.5, 4.2, [("도자기 컵 하나 만드는 데,\n얼마나 걸릴 것 같아요?", 1.0)]),
-        (ClayPhoto, "clay", 0.35, None, [("시작은 이렇게,\n투박한 흙 한 덩어리예요.", 1.0)]),
-        (Centering, "center", 0.4, None, [("물레 위에서 중심 잡기부터가\n첫 번째 고비.", 0.45),
-                                          ("힘을 조금만 놓쳐도,\n흙이 비틀비틀 무너져요.", 0.55)]),
-        (Drying, "dry", 0.3, None, [("겨우 모양을 만들면,\n꾸덕하게 마를 때까지", 0.55), ("또 기다려야 하고요.", 0.45)]),
-        (Trimming, "trim", 0.3, None, [("다 마르면\n뒤집어서 굽을 깎아요.", 0.55), ("깎아낸 흙이\n이만큼이에요.", 0.45)]),
-        (VaseVideo, "vase", 0.3, None, [("손잡이를 붙이고,\n스펀지로 다듬고.", 0.6), ("손이 몇십 번은 가요.", 0.4)]),
-        (Kiln, "kiln", 0.35, None, [("그다음엔 초벌, 유약, 재벌.", 0.45), ("가마에만 두 번\n들어갔다 나와야 해요.", 0.55)]),
-        (Glaze, "glaze", 0.3, None, [("원하는 색 하나 찾으려고,\n유약 테스트도 몇 번씩 하고요.", 1.0)]),
-        (Crack, "crack", 0.5, None, [("그렇게 한 달을 기다렸는데,", 0.45), ("가마를 열면\n금이 가 있을 때도 있어요.", 0.55)]),
-        (Proud, "proud", 0.4, None, [("그래도, 내 손으로\n끝까지 완성한 걸", 0.5), ("처음 손에 쥐는 순간.", 0.5)]),
-        (Proud2, "proud2", 0.3, None, [("그 뿌듯함 때문에,\n저는 또 물레 앞에 앉아요.", 1.0)]),
-        (Outro, "outro", 0.6, 3.6, [("제 취미는,\n도자기 만들기예요.", 1.0)]),
+        (Hook, "hook", 0.2, 2.8, [("도자기 컵 하나,\n얼마나 걸릴까요?", 1.0)]),
+        (Centering, "center", 0.2, 3.6, [("중심 잡기부터 고비.", 0.5), ("조금만 놓쳐도 털썩.", 0.5)]),
+        (Trimming, "trim", 0.15, 2.6, [("말리고,\n뒤집어서 굽 깎고.", 1.0)]),
+        (VaseVideo, "vase", 0.15, 2.4, [("손이 몇십 번은 가요.", 1.0)]),
+        (Kiln, "kiln", 0.15, 3.0, [("초벌, 유약, 재벌.", 0.6), ("가마만 두 번.", 0.4)]),
+        (Crack, "crack", 0.9, 3.2, [("한 달을 기다렸는데,", 0.75), ("쩍.", 0.25)]),
+        (Proud, "proud", 0.2, 2.6, [("그래도 완성한 순간,\n이 뿌듯함!", 1.0)]),
+        (Outro, "outro", 0.3, 3.0, [("제 취미는,\n도자기예요.", 1.0)]),
     ]
     scenes = []
     for cls, key, at, dmin, caps in defs:
         dur = max(dmin or 0, at + d[key] + pad)
         if key == "crack":
-            dur += 0.6
+            dur += 0.4
         sc = cls(key, dur, at, caps)
         sc.vo_len = d[key]
         scenes.append(sc)
